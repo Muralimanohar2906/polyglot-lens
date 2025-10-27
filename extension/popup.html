@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Polyglot Lens</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>Polyglot Lens</h1>
+      <label>Server URL</label>
+      <input id="server" placeholder="http://localhost:8000" />
+      <label>Target Language</label>
+      <input id="lang" placeholder="English" />
+      <label>Text</label>
+      <textarea id="text" rows="7" placeholder="Paste or type text here…"></textarea>
+      <div class="buttons">
+        <button id="btn-translate">Translate</button>
+        <button id="btn-summarize">Summarize</button>
+        <button id="btn-both">Translate + Summarize</button>
+      </div>
+      <pre id="output"></pre>
+      <p class="hint">Tip: Select text on any page and right‑click to use the context menu.</p>
+      <a href="options.html" target="_blank">Options</a>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

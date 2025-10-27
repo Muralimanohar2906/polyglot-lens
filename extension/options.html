@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Polyglot Lens — Settings</title>
+    <style>
+      body{font-family:Inter,system-ui,sans-serif;background:#f9fafb;padding:40px;max-width:720px;margin:auto;color:#111827}
+      h1{font-size:1.8rem;margin-bottom:0.5em}
+      label{display:block;font-weight:600;margin-top:20px;margin-bottom:6px}
+      input{width:100%;padding:8px 10px;border:1px solid #d1d5db;border-radius:6px;font-size:15px}
+      button{margin-top:25px;padding:10px 18px;background:#2563eb;border:none;border-radius:8px;color:white;font-size:15px;cursor:pointer}
+      button:hover{background:#1e40af}
+      #status{margin-top:15px;font-weight:500}
+    </style>
+  </head>
+  <body>
+    <h1>⚙️ Polyglot Lens — Options</h1>
+    <p>Configure your backend server and default translation language.</p>
+    <label for="server">Server URL</label>
+    <input id="server" placeholder="http://localhost:8000"/>
+    <label for="lang">Default Target Language</label>
+    <input id="lang" placeholder="English"/>
+    <button id="save">💾 Save Settings</button>
+    <p id="status"></p>
+    <script>
+      const s=document.getElementById("server"),l=document.getElementById("lang"),st=document.getElementById("status");
+      chrome.storage.sync.get(["server_url","target_language"],d=>{
+        s.value=d.server_url||"http://localhost:8000";
+        l.value=d.target_language||"English";
+      });
+      document.getElementById("save").onclick=()=>{
+        chrome.storage.sync.set({server_url:s.value,target_language:l.value},()=>{
+          st.textContent="✅ Settings saved. Reload any open pages.";
+          st.style.color="#047857";
+          setTimeout(()=>st.textContent="",3000);
+        });
+      };
+    </script>
+  </body>
+</html>

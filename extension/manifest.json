@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Polyglot Lens — Auto Translator & Summarizer",
+  "short_name": "Polyglot Lens",
+  "version": "3.1.0",
+  "description": "Automatically translate and summarize webpages and images using Gemini 2.5 Flash.",
+  "icons": {
+    "16": "assets/icon-16.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["http://localhost:8000/*", "https://localhost:8000/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "options_page": "options.html"
+}
